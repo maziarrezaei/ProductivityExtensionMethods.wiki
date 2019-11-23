@@ -49,7 +49,7 @@ The unique way of distributing these extension methods requires the use of nuget
 <summary><b>What License the code is distributed under?</b></summary>
 <ul>
 <li>
-All the extension methods are provided as-is under <a href='https://unlicense.org'>Unlicense</a>. This is when you use nuget package, or just copy the extension methods you need.
+All the extension methods are provided as-is, under <a href='https://unlicense.org'>Unlicense</a>. This is when you use nuget package, or just copy the extension methods you need.
 </li>
 <li>
 If you fork the repo and distribute your own version, or use any code outside "AllExtensions.cs" in your project, you should follow <a href='https://licenses.nuget.org/GPL-3.0-or-later'>GPL-3.0-or-later</a>. 
