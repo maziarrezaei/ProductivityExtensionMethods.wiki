@@ -59,37 +59,37 @@ If you fork the repo and distribute your own version, or use any code outside "A
 
 <details>
 <summary><b>I like the approach, but I want to use it for my own extension methods. How?</b></summary>
-<p>ProductivityExtensionMethods repository is created to be an example of how such approach can be used internally to standardize framework/CMS specific methods that developers come up with over time. It provides all the tools and automation needed to create a nuget package that distribute methods via T4 template.</p>
+<p>ProductivityExtensionMethods repository is created to serve as an example of how such approach can be adopted internally to standardize framework/CMS specific methods that developers come up with over time. It provides all the tools and automation needed to create a nuget package that distribute methods via T4 template.</p>
 
 <ul>
 <li>Fork the repository to your own repo.</li>
-<li>You can remove all methods from AllExtensions.cs, and use your own. Categorize your methods using regions with proper names.</li>
+<li>Replace all methods in AllExtensions.cs with your own. Categorize your methods using regions with proper names.</li>
 <li>The ProductivityExtension.tt takes care of generating the final T4 template by reading AllExtensions.cs.</li>
-<li>CodePreprocessor project is a console application to parse code and detect Nullable Reference Type syntax usage using Roslyn. This runs inside ProductivityExtension.tt and helps to keep compatibility if you use your extensions on VS 2017, and nullable reference related syntax are the only C# 8.0 feature you used.</li>
-<li>Use MakeNugetPackage.ps1 to generate your own nuget package with one click, after customizing ProductivityExtensionMethods.nuspec to meet your need.</li>
-<li>Publish the package to your internal nuget server.</li>
+<li>CodePreprocessor project is a console application to parse code and detect Nullable Reference Type syntax usage using Roslyn. This runs inside ProductivityExtension.tt and helps to keep compatibility if you use your methods on VS 2017, and nullable reference syntaxs are the only C# 8.0 feature you used.</li>
+<li>After customizing ProductivityExtensionMethods.nuspec to meet your needs, Use MakeNugetPackage.ps1 to generate your own nuget package.</li>
+<li>Publish the package to your private nuget server.</li>
 </ul>
 </details>
 
 <details>
-<summary><b>I see bugs or nuget package does not install correctly.</b></summary>
+<summary><b>I see bugs / nuget package does not install correctly.</b></summary>
 <p>Please review the <a href='https://github.com/maziarrezaei/ProductivityExtensionMethods#known-issues'>known issues</a> first.</p>
 <p>If you see a bug in extension methods, or nuget package doesn't create .tt file, please <a href='https://github.com/maziarrezaei/ProductivityExtensionMethods/issues'>open an issue</a> with details.</p>
 </details>
 
 <details>
 <summary><b>How can I contribute? I don't see the methods that I like.</b></summary>
-<p>Contributions are very welcome through either suggestions, sending code or even better, pull requests.</p>
+<p>Contributions are welcome through either suggestions, sending code or pull requests.</p>
 
-<p>The project is in need of XML documentation and automated testing.</p>
+<p>The project is currently in need of more XML documentation and automated testing.</p>
 
 <p>If you are recommending extension methods, please review the selection criteria above.</p>
 
 <p>For pull requests, please follow these guidelines:</p>
 <ul>
-<li>The comments on the commits must be in English.</li>
+<li>All the comments (including on the commits) must be in English.</li>
 <li>There should not be any Merge commits. Please squash such commits or use rebase to get the latest. Your changes will most likely be rebased into upstream as well.</li>
 <li>Please keep your commits clean. If commits are fixing one another, they should be squashed.</li>
-<li>If fixing/implementing an issue, use this comment format: &lt;Issue#&gt; &lt;Issue Title&gt;.[ &lt;What will the commit achieve in 2-5 words&gt;]</li>
+<li>If fixing/implementing an issue, use this comment format for the commit: &lt;Issue#&gt; &lt;Issue Title&gt;.[ &lt;What will the commit achieve in 2-5 words&gt;]</li>
 </ul>
 </details>
