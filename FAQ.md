@@ -33,12 +33,13 @@ The unique way of distributing these extension methods requires use of nuget to 
 <summary><b>Why so few methods are included compared to other libraries?</b></summary>
 <p>The driving mindset in selection of the majority of the extension methods here, is the ability to introduce them as coding guidelines within or across teams. Besides individuals' productivity, the goal is to improve the readability and maintainability of the code. This cannot be achieved if only some developers who happen to know the methods use them and the rest of the team ignore. By keeping the number of the extension methods low, and giving the ability to only enable certain categories, the team can more easily standardize the use and over time it will become a habit.
 
-<p>This mindset means in future even some methods may be dropped between the major releases. In case you still need the method keep it in a partial class that you own. This is one of the reasons why the extension methods are distributed as source code. This way, the library becomes leaner over time, and can provide improved best practices as it evolves.</p>
+<p>This mindset means in future even some methods may be dropped between the major releases. In case you still need the method keep it in a partial class that you will own. This is one of the reasons why the extension methods are distributed as source code. This way, the library becomes leaner over time, and can provide improved best-practices as it evolves.</p>
 </details>
 
 <details>
 <summary><b>What is the criteria for choosing the extension methods?</b></summary>
 <ol>
+<li>The method should either improve code readability, or reduce the number of characters needed for *very* frequent code segments.</li>
 <li>Keeping the overall number of the extension methods low. refer to previous question for details.</li>
 <li>Sharing some complex code that is very likely to be used, but are not available anywhere else on the Internet. One example is the ToHierarchy() method for converting a flat list into a hierarchy with O(n). Such criterion is not much aligned with the core philosophy. Do not expect to see many of such methods in future releases.</li>
 </ol>
