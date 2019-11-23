@@ -4,21 +4,21 @@
 
 <ul>
 <li>A DLL that only contains extension methods, in essence a big lump of so-called "utility" or "helper" functions, is not a good design approach. It's better to have the least amount of methods that you can selectively include in your project.</li>
-<li>Most of the time, all you need are only very few methods and it does not justify a dedicated DLL and extra reference. That is why you see lots of teams just copy the extension methods they usually use across projects. How many times have your colleague sent you an extension method via chat/e-mail?</li>
-<li>It is an extra totally unnecessary addition to the deployment, especially if you need to deal with strong names and/or signing the assembly. This is especially hard to justy when you did not use the methods extensively.</li>
-<li>If you do not have the full authority over the repository, it is usually very hard to justify such DLL reference only with the premise of "It helps me become more productive".</li>
+<li>Most of the time, all you need are only very few methods and it does not justify a dedicated DLL and extra reference. That is why a lot of teams just copy the extension methods they usually use across projects. How many times have your colleague sent you an extension method via chat/e-mail?</li>
+<li>It is an extra unnecessary addition to the deployment, especially if you need to deal with strong names and/or signing the assembly. This becomes harder to justy when you did not use the methods extensively throughout your code base.</li>
+<li>If you do not have the full authority over the repository, it is usually very hard to justify such DLL reference only with the premise of "It helps me become more productive". After all, one codes just fine without such extensions.</li>
 <li>Referencing such DLL adds in hundreds of extension methods that clutter the IntelliSense. No way to choose only what you need on a project-level basis, and no clear way to define team's coding standards around them.</li>
 <li>You need to add a reference to all your projects in the solution to have it available everywhere.</li>
-<li>You may need to add an extra using statement in ALL your code files to make them available everywhere.</li>
+<li>You may need to add a using statement to ALL your files to ensure available everywhere.</li>
 </ul>
 </details>
 
 <details>
 <summary><b>How ProductivityExtensionMethods tackles the problem?</b></summary>
 <ul>
-<li>Referencing nuget package only adds one <a href='https://docs.microsoft.com/en-us/visualstudio/modeling/code-generation-and-t4-text-templates'>T4 Template</a> file to your project.</li>
-<li>The T4 template generates a C# file (.cs) in that project. It is a single partial static class, under the default namespace of the project. By default, there are no methods in it.</li>
-<li>Add the nuget package to the project (such as your common library) that is referenced by all other projects. The methods are now available everywhere!</li>
+<li>Add the nuget package to the project(s) (such as your common library) that are referenced by all other projects. The methods will be available everywhere.</li>
+<li>Referencing nuget package only adds one <a href='https://docs.microsoft.com/en-us/visualstudio/modeling/code-generation-and-t4-text-templates'>T4 Template</a> file to your project. No other footprint.</li>
+<li>The T4 template generates a C# file (.cs) in that project. It is a partial static class, under the default namespace of the project. By default, there is no methods in it until you choose the categories.</li>
 <li>The top section of the T4 template file has a *configuration* that you can use to switch on only the set of the methods that you need or plan to standardize in your team.</li>
 <li>When new version of this package arrives, update the package. It takes care of porting your configuration to the new version.</li>
 </ul>
@@ -26,20 +26,20 @@
 
 <details>
 <summary><b>Can I use it without nuget?</b></summary>
-The unique way of distributing these extension methods requires the use of nuget to give distributability and updatability. However if you need the methods without nuget, I recommend <a href='https://www.nuget.org/packages/ProductivityExtensionMethods'>downloading the nuget package file</a>, rename .nupkg to .zip to extract it, and copy the T4 template in *assets* folder to your solution. If you don't even want T4 templates, copy methods you need <a href='https://raw.githubusercontent.com/maziarrezaei/ProductivityExtensionMethods/master/ProductivityExtensionMethods/AllExtensions.cs'>from here</a>.
+The unique way of distributing these extension methods requires the use of nuget to give distributability and updatability. However if you need the methods without nuget, I recommend <a href='https://www.nuget.org/packages/ProductivityExtensionMethods'>downloading the nuget package file</a>, rename .nupkg to .zip to extract it, and add the T4 template in *assets* folder to your project. If you do not need the T4 template, copy methods you need <a href='https://raw.githubusercontent.com/maziarrezaei/ProductivityExtensionMethods/master/ProductivityExtensionMethods/AllExtensions.cs'>from here</a>.
 </details>
 
 <details>
 <summary><b>Why so few methods are included compared to other libraries?</b></summary>
-<p>The driving mindset in selection of the majority of the extension methods here is the ability to introduce them as coding guidelines within or across teams. Besides individuals' productivity, the goal is to improve the readability and maintainability of the code. This cannot be achieved if only some developers who happen to know the methods use them and the rest of the team ignore. By keeping the number of the extension methods low, and giving the ability to only enable certain categories, the team can more easily standardize the practice and over time it will become a habit.
+<p>The driving mindset in selection of the majority of the extension methods here is the ability to introduce them as coding guidelines within or across teams. Besides individuals' productivity, the goal is to improve the readability and maintainability of the code. This cannot be achieved if only some developers who happen to know the methods use them and the rest of the team ignore. By keeping the number of the extension methods low, and giving the ability to only enable certain categories, more developers start to use them and it will be easier standardize the practice. Over time it will become a team habit.
 
-<p>This means in future even some methods may be dropped between the major releases. This way, the library becomes leaner over time, and can provide improved best-practices as it evolves. In case you still need the method keep it in a separate partial class. This is one of the advantages of distributing source code and not the binary. </p>
+<p>This means in future some methods may be even dropped between the major releases. This way, the library becomes leaner, and can provide improved best-practices as it evolves. In case you still need the deprecated method, keep it in a separate partial class that you will own. This is one of the advantages of distributing source code and not the binary. </p>
 </details>
 
 <details>
 <summary><b>What is the criteria for choosing the extension methods?</b></summary>
 <ol>
-<li>The method should either improve code readability, or reduce the number of characters needed for *very* frequent code.</li>
+<li>The method should either improve readability, or reduce the number of characters needed for *very* frequent code fragments.</li>
 <li>Keeping the overall number of the extension methods low. refer to previous question for details.</li>
 <li>Sharing some complex code that is very likely to be used, but are not available anywhere else on the Internet. One example is the <a href='https://github.com/maziarrezaei/ProductivityExtensionMethods/blob/51548649836092557d1034a850b2840d9899a1d3/ProductivityExtensionMethods/AllExtensions.cs#L833'>ToHierarchy()</a> method for converting a flat list into a hierarchy with O(n). Such criterion is not much aligned with the core philosophy. Do not expect to see many of such methods in future releases.</li>
 </ol>
@@ -62,7 +62,7 @@ If you fork the repo and distribute your own version, or use any code outside "A
 <p>ProductivityExtensionMethods repository is created to serve as an example of how such approach can be adopted internally to standardize framework/CMS specific methods that developers come up with over time. It provides all the tools and automation needed to create a nuget package that distribute methods via T4 template.</p>
 
 <ul>
-<li>Fork the repository to your own repo.</li>
+<li>Fork the repository.</li>
 <li>Replace all methods in AllExtensions.cs with your own. Categorize your methods using regions with proper names.</li>
 <li>The ProductivityExtension.tt takes care of generating the final T4 template by reading AllExtensions.cs.</li>
 <li>CodePreprocessor project is a console application to parse code and detect Nullable Reference Type syntax usage using Roslyn. This runs inside ProductivityExtension.tt and helps to keep compatibility if you use your methods on VS 2017, and nullable reference syntaxs are the only C# 8.0 feature you used.</li>
@@ -74,12 +74,12 @@ If you fork the repo and distribute your own version, or use any code outside "A
 <details>
 <summary><b>I see bugs / nuget package does not install correctly.</b></summary>
 <p>Please review the <a href='https://github.com/maziarrezaei/ProductivityExtensionMethods#known-issues'>known issues</a> first.</p>
-<p>If you see a bug in extension methods, or nuget package doesn't create .tt file, please <a href='https://github.com/maziarrezaei/ProductivityExtensionMethods/issues'>open an issue</a> with details.</p>
+<p>If you come across a bug in extension methods, or nuget package doesn't create .tt file, please <a href='https://github.com/maziarrezaei/ProductivityExtensionMethods/issues'>open an issue</a> with details.</p>
 </details>
 
 <details>
-<summary><b>How can I contribute? I don't see the methods that I like.</b></summary>
-<p>Contributions are welcome through either suggestions, sending code or pull requests.</p>
+<summary><b>How can I contribute? I don't see the methods that I think should be there.</b></summary>
+<p>Contributions are welcome through suggestions, submitting code or pull requests.</p>
 
 <p>The project is currently in need of more XML documentation and automated testing.</p>
 
