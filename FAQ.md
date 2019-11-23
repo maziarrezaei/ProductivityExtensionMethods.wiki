@@ -46,7 +46,7 @@ The unique way of distributing these extension methods requires use of nuget to 
 </details>
 
 <details>
-<summary><b>Which License?</b></summary>
+<summary><b>What License the code is distributed under?</b></summary>
 <ul>
 <li>
 All the extension methods are provided as-is under <a href='https://unlicense.org'>Unlicense</a>. This is when you use nuget package, or just copy the extension methods you need.
