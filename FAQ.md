@@ -1,5 +1,3 @@
-# FAQ
-
 <details>
 <summary><b>Why the extension methods are not deployed using a DLL/Assembly?</b></summary>
 Using a DLL/Assembly can be a weak choice:
