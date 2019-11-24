@@ -26,7 +26,7 @@
 
 <details>
 <summary><b>Can I use it without nuget?</b></summary>
-The unique way of distributing these extension methods requires the use of nuget to give distributability and updatability. However if you need the methods without nuget, I recommend <a href='https://www.nuget.org/packages/ProductivityExtensionMethods'>downloading the nuget package file</a>, rename .nupkg to .zip to extract it, and add the T4 template in *assets* folder to your project. If you do not need the T4 template, copy methods you need <a href='https://raw.githubusercontent.com/maziarrezaei/ProductivityExtensionMethods/master/ProductivityExtensionMethods/AllExtensions.cs'>from here</a>.
+The unique way of distributing these extension methods requires the use of nuget to give distributability and updatability. However if you need the methods without nuget, I recommend <a href='https://github.com/maziarrezaei/ProductivityExtensionMethods/releases/'>downloading the nuget package file</a>, rename .nupkg to .zip to extract it, and add the T4 template in *assets* folder to your project. If you do not need the T4 template, copy methods you need <a href='https://raw.githubusercontent.com/maziarrezaei/ProductivityExtensionMethods/master/ProductivityExtensionMethods/AllExtensions.cs'>from here</a>.
 </details>
 
 <details>
