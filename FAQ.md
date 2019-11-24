@@ -33,7 +33,7 @@ The unique way of distributing these extension methods requires the use of nuget
 <summary><b>Why so few methods are included compared to other libraries?</b></summary>
 <p>The driving mindset in selection of the majority of the extension methods here is the ability to introduce them as coding guidelines within or across teams. Besides individuals' productivity, the goal is to improve the readability and maintainability of the code. This cannot be achieved if only some developers who happen to know the methods use them and the rest of the team ignore. By keeping the number of the extension methods low, and giving the ability to only enable certain categories, more developers start to use them and it will be easier standardize the practice. Over time it will become a team habit.
 
-<p>This means in future some methods may be even dropped between the major releases. This way, the library becomes leaner, and can provide improved best-practices as it evolves. In case you still need the deprecated method, keep it in a separate partial class that you will own. This is one of the advantages of distributing source code and not the binary. </p>
+<p>This means in future some methods may be even dropped between the major releases. This way, the library becomes leaner, and can provide improved best-practices as it evolves. In case you still need the deprecated method, keep it in a separate partial class that you will own. This is one of the advantages of distributing source code and not the binary. The <a href='https://semver.org/#how-should-i-handle-deprecating-functionality'>Semantic Versioning practice</a> will be followed if a method is going to be dropped.</p>
 </details>
 
 <details>
