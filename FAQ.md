@@ -40,7 +40,7 @@ The unique way of distributing these extension methods requires the use of nuget
 <summary><b>What is the criteria for choosing the extension methods?</b></summary>
 <ol>
 <li>The method should either improve readability, or reduce the number of characters needed for <i>very</i> frequent code fragments.</li>
-<li>Keeping the overall number of the extension methods low. refer to previous question for details.</li>
+<li>Keeping the overall number of the extension methods low. Refer to previous question for details.</li>
 <li>Sharing some complex code that is very likely to be used, but are not available anywhere else on the Internet. One example is the <a href='https://github.com/maziarrezaei/ProductivityExtensionMethods/blob/51548649836092557d1034a850b2840d9899a1d3/ProductivityExtensionMethods/AllExtensions.cs#L833'>ToHierarchy()</a> method for converting a flat list into a hierarchy with O(n). Such criterion is not much aligned with the core philosophy. Do not expect to see many of such methods in future releases.</li>
 </ol>
 </details>
