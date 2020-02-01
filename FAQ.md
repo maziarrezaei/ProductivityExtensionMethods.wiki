@@ -19,7 +19,7 @@
 <li>Add the nuget package to the project(s) (such as your common library) that are referenced by all other projects. The methods will be available everywhere.</li>
 <li>Referencing nuget package only adds one <a href='https://docs.microsoft.com/en-us/visualstudio/modeling/code-generation-and-t4-text-templates'>T4 Template</a> file to your project. No other footprint.</li>
 <li>The T4 template generates a C# file (.cs) in that project. It is a partial static class, under the default namespace of the project. By default, there is no methods in it until you choose the categories.</li>
-<li>The top section of the T4 template file has a *configuration* that you can use to switch on only the set of the methods that you need or plan to standardize in your team.</li>
+<li>The top section of the T4 template file has a <i>configuration</i> that you can use to switch on only the set of the methods that you need or plan to standardize in your team.</li>
 <li>When new version of this package arrives, update the package. It takes care of porting your configuration to the new version.</li>
 </ul>
 </details>
