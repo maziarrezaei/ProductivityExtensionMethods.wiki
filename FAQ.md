@@ -90,6 +90,6 @@ If you fork the repo and distribute your own version, or use any code outside "A
 <li>All the comments (including on the commits) must be in English.</li>
 <li>There should not be any Merge commits. Please squash such commits or use rebase to get the latest. Your changes will most likely be rebased into upstream as well.</li>
 <li>Please keep your commits clean. If commits are fixing one another, they should be squashed.</li>
-<li>If fixing/implementing an issue, use this comment format for the commit: &lt;Issue#&gt; &lt;Issue Title&gt;.[ &lt;What will the commit achieve in 2-5 words&gt;]</li>
+<li>If fixing/implementing an issue, use this comment format for the commit:<br/> &lt;Issue#&gt; &lt;Issue Title&gt;. Optional:What will the commit achieve in 2-5 words, no period</li>
 </ul>
 </details>
