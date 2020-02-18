@@ -3,7 +3,6 @@
 <p>Using a DLL/Assembly can be a weak choice:</p>
 
 <ul>
-<li>A DLL that only contains extension methods, in essence a big lump of so-called "utility" or "helper" functions, is not a good design approach. It's better to have the least amount of methods that you can selectively include in your project.</li>
 <li>Most of the time, all you need are only very few methods and it does not justify a dedicated DLL and extra reference. That is why a lot of teams just copy the extension methods they usually use across projects. How many times have your colleague sent you an extension method via chat/e-mail?</li>
 <li>It is an extra unnecessary addition to the deployment, especially if you need to deal with strong names and/or signing the assembly. This becomes harder to justify when you did not use the methods extensively throughout your code base.</li>
 <li>If you do not have the full authority over the repository, it is usually very hard to justify such DLL reference only with the premise of "It helps me become more productive". After all, one codes just fine without such extensions.</li>
