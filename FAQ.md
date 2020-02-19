@@ -4,7 +4,7 @@
 
 <ul>
 <li>Most of the time, all you need are only very few methods and it does not justify a dedicated DLL and extra reference. That is why a lot of teams just copy the extension methods they usually use across projects. How many times have your colleague sent you an extension method via chat/e-mail?</li>
-<li>It is an extra unnecessary addition to the deployment, especially if you need to deal with strong names and/or signing the assembly. This becomes harder to justify when you did not use the methods extensively throughout your code base.</li>
+<li>It is an extra unnecessary addition to the deployment, especially if you need to deal with strong names and/or signing the assembly. This becomes harder to justify when you did not use the methods extensively throughout your code base. After all, it's an assembly full of static helper functions which is a despised pattern.</li>
 <li>If you do not have the full authority over the repository, it is usually very hard to justify such DLL reference only with the premise of "It helps me become more productive". After all, one codes just fine without such extensions.</li>
 <li>Referencing such DLL adds in hundreds of extension methods that clutter the IntelliSense. No way to choose only what you need on a project-level basis, and no clear way to define team's coding standards around them.</li>
 <li>You need to add a reference to all your projects in the solution to have it available everywhere.</li>
